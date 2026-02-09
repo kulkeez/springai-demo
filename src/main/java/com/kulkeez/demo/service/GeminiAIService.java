@@ -14,14 +14,24 @@ import io.netty.handler.ssl.SslContext;
 import io.netty.handler.ssl.SslContextBuilder;
 import io.netty.handler.ssl.util.InsecureTrustManagerFactory;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @Service
 public class GeminiAIService {
+
     private final WebClient webClient;
     private final String apiKey;
+
+    /**
+     * Constructor to initialize WebClient with custom SSL context
+     *
+     * @param apiKey The Gemini API key injected from application properties
+     */
     public GeminiAIService(@Value("${gemini.api.key}") String apiKey) {
         this.apiKey = apiKey;
         try {
@@ -71,10 +81,10 @@ public class GeminiAIService {
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("contents", List.of(contentObject));
             
-            // Debug: Print the request being sent
-            System.out.println("Sending request to Gemini API:");
-            System.out.println("URL: /v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey.substring(0, Math.min(5, apiKey.length())) + "...");
-            System.out.println("Request body: " + requestBody);
+            // Log the request being sent
+            log.debug("Sending request to Gemini API");
+            log.debug("URL: /v1beta/models/gemini-2.5-flash:generateContent?key={}...", apiKey.substring(0, Math.min(5, apiKey.length())));
+            log.debug("Request body: {}", requestBody);
             
             // Make the API request with more detailed error handling
             Map<String, Object> response = webClient.post()
@@ -85,8 +95,8 @@ public class GeminiAIService {
                     .bodyToMono(Map.class)
                     .block();
             
-            // Debug: Print response structure
-            System.out.println("Response received: " + response);
+            // Log response structure
+            log.debug("Response received: {}", response);
             
             // Extract the text from the response
             if (response != null && response.containsKey("candidates")) {
@@ -103,8 +113,8 @@ public class GeminiAIService {
         } 
         catch (WebClientResponseException e) {
             // Handle HTTP error responses specifically
-            System.err.println("Error calling Gemini API: " + e.getStatusCode() + " " + e.getStatusText());
-            System.err.println("Response body: " + e.getResponseBodyAsString());
+            log.error("Error calling Gemini API: {} {}", e.getStatusCode(), e.getStatusText());
+            log.error("Response body: {}", e.getResponseBodyAsString());
             // Return a more informative error message
             if (e.getStatusCode().value() == 400) {
                 return "I'm sorry, there was an error with the request format (400 Bad Request). Please ensure your API key is correct and try again.";
@@ -118,8 +128,7 @@ public class GeminiAIService {
         } 
         catch (Exception e) {
             // General error handling
-            System.err.println("Unexpected error calling Gemini API: " + e.getMessage());
-            e.printStackTrace();
+            log.error("Unexpected error calling Gemini API: {}", e.getMessage(), e);
             return "I'm sorry, there was an unexpected error processing your request: " + e.getMessage();
         }
     }

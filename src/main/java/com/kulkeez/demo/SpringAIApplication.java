@@ -2,18 +2,13 @@ package com.kulkeez.demo;
 
 import java.sql.Timestamp;
 import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.boot.Banner.Mode;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 
 import org.springframework.web.filter.CommonsRequestLoggingFilter;
@@ -35,8 +30,6 @@ import org.springframework.context.annotation.Description;
  * 
  * Autodiscovery is performed by Spring using the @ComponentScan which looks at classes that use
  * special stereotype annotations: @Component, @Controller, @Repository, @Service, @Configuration
- * 
- * The H2 In-Memory Database Console is enable and can be reached here: http://localhost:8080/h2-console
  * 
  * Also note that multiple CommandLineRunner run() methods can be executed as demonstrated below
  * This Spring web Application also has a WebListener configured as a Spring bean
@@ -88,6 +81,7 @@ public class SpringAIApplication {
             String[] beanNames = ctx.getBeanDefinitionNames();
             Arrays.sort(beanNames);
             
+			/* 
             for (String beanName : beanNames) {
             	if(beanName.startsWith("quartz") 
             			|| beanName.contains("quartz") 
@@ -95,16 +89,7 @@ public class SpringAIApplication {
             			|| beanName.contains("Job") || beanName.contains("schedule"))
             		log.debug(beanName);
             }
-
-            log.debug("Spring Data JPA related beans:");
-            for (String beanName : beanNames) {
-	        	if(beanName.contains(".data") 
-	        			|| beanName.contains("hibernate") 
-	        			|| beanName.contains(".jpa") 
-	        			|| beanName.contains("Template")) 
-	        		log.debug(beanName);
-            }
-        	
+			*/
             log.info("Total Beans available in the Spring Container: " + ctx.getBeanDefinitionCount());
             
         };

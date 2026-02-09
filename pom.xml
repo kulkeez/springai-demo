@@ -86,7 +86,6 @@
 		</dependency>
 		
 		<!--  By default, Spring Boot use Tomcat as the default embedded server.  	-->
-		<!--  This dependency is required to view the H2 Console 					-->				
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
