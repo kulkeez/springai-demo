@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "MovieRecommender",
+            "request": "launch",
+            "mainClass": "com.kulkeez.demo.movieRecommender.MovieRecommender",
+            "projectName": "spring-data"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-SpringDataApplication<spring-data>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
